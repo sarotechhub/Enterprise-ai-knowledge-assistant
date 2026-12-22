@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 import uuid
 from pathlib import Path
 from typing import Any
@@ -10,7 +11,11 @@ from typing import Any
 import httpx
 import streamlit as st
 
-from enterprise_ai_knowledge_assistant.ui.client import KnowledgeAPIClient
+_SRC_DIR = Path(__file__).resolve().parents[2]
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
+from enterprise_ai_knowledge_assistant.ui.client import KnowledgeAPIClient  # noqa: E402
 
 _LOGO_PATH = Path(__file__).resolve().parent / "assets" / "logo.jpg"
 
@@ -63,9 +68,18 @@ def _init_state() -> None:
         st.session_state.messages = []
 
 
+def _read_config(key: str, default: str = "") -> str:
+    try:
+        if key in st.secrets:
+            return str(st.secrets[key]).strip()
+    except (FileNotFoundError, KeyError, RuntimeError):
+        return os.getenv(key, default).strip()
+    return os.getenv(key, default).strip()
+
+
 def _get_client() -> KnowledgeAPIClient:
-    base_url = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
-    api_key = os.getenv("API_KEY") or None
+    base_url = _read_config("API_BASE_URL", "http://127.0.0.1:8000")
+    api_key = _read_config("API_KEY", "") or None
     return KnowledgeAPIClient(base_url=base_url, api_key=api_key)
 
 

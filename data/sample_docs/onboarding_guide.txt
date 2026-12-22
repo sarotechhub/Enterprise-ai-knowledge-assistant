@@ -1,0 +1,15 @@
+Enterprise Engineering Onboarding Guide
+
+Welcome to the Enterprise Engineering Organization. This guide covers your first 30 days.
+
+Week 1 - Workstation and Access Setup
+Submit the IT access request ticket to receive SSO access to GitHub Enterprise, Jira, Confluence, and the AWS Sandbox account. Install Python 3.12, uv, Docker Desktop, and Git. Configure AWS SSO using your corporate email and never store long-lived AWS access keys in local dotfiles.
+
+Week 2 - Engineering Standards and Code Review
+All pull requests require at least one peer approval, passing unit tests via pytest, linting with ruff, and green GitHub Actions checks before merging to main. Services must expose a /health endpoint and emit structured JSON logs including request_id and latency_ms.
+
+Remote Work and Equipment Policy
+Full-time engineers may work remotely up to 3 days per week after completing the 30-day onboarding period. The company provides a one-time home office stipend of $1,200 for ergonomic equipment and monitors, subject to manager approval and receipt submission in Expensify.
+
+Support Contacts
+For IT hardware issues, contact helpdesk@enterprise.example. For cloud IAM and security questions, contact security-ops@enterprise.example. For HR benefits and payroll questions, contact people-ops@enterprise.example.

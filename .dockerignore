@@ -1,0 +1,17 @@
+.venv/
+.git/
+.github/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/chroma_db/
+data/uploads/
+data/registry/
+terraform/.terraform/
+terraform/*.tfstate*
+docs/
+tests/
